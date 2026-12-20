@@ -1,9 +1,12 @@
 cff-version: 1.2.0
-title: "Code and data: ML-enhanced generative design of courtyard landscape for outdoor thermal comfort, Smouha, Alexandria"
+title: "Code and data for: Machine learning-driven multi-objective selection of courtyard landscape designs balancing outdoor thermal comfort and water use in Mediterranean housing compounds"
 authors:
-  - family-names: Haitham
-    given-names: Mohamed
+  - family-names: Elsefei
+    given-names: Mohammed Haitham
     orcid: "https://orcid.org/0009-0003-1160-0888"
   - family-names: Eldeeb
     given-names: Sally
+    orcid: "https://orcid.org/0000-0002-5065-9570"
+version: 1.1.0
+doi: "10.5281/zenodo.25448717"
 license: MIT
