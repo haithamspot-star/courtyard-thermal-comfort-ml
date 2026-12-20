@@ -16,4 +16,13 @@ Rhino 8 with Grasshopper; Ladybug Tools 1.10 (Python 3.10). Surrogate and optimi
 MIT (code). Weather file: Climate.OneBuilding.Org TMYx, see its terms.
 
 ## Status of this repository
-The simulation, surrogate and single-objective optimisation files in this repository come from an earlier run (existing site 34.71 °C; optimised design 32.52 °C; surrogate test R² 0.986). The numbers reported in the manuscript (existing site 34.11 °C; comfort-only optimum 32.02 °C; compromise design 32.23 °C at 1,488 m³/yr; surrogate test R² 0.983) come from the final run, whose two-objective NSGA-II and landscape water-use scripts and outputs will be added here before submission. Until then, the results files in this repository do not reproduce the manuscript's reported values.
+This repository holds the final run that the manuscript reports (existing site 34.11 °C; comfort-only optimum 32.02 °C with 2,865 m³/yr; compromise design 32.09 °C with 1,870 m³/yr; surrogate test R² 0.983). The scripts were run in this order:
+
+1. `ml/make_runs_staff.py`, `simulation/sim_staff.py`: simulate the 1,200 designs (`simulation/dataset_staff.csv`) and the existing site.
+2. `ml/train_staff.py`, `ml/optimise_staff.py`: XGBoost surrogate, SHAP and the comfort-only genetic algorithm.
+3. `ml/et0_epw.py`, `ml/water_use.py`: FAO-56 Penman-Monteith ET0 from the EPW (1,605 mm/yr) and the landscape water-use model (Eq. 3).
+4. `ml/nsga2_staff.py`: NSGA-II (population 100, 100 generations, seed 2026); outputs in `ml/nsga2/`.
+5. `ml/phaseB_build.py` and `simulation/sim_staff.py`, `simulation/sim_year.py`: re-simulation of the front, Shapley decomposition, sensitivity cases, grass counterfactual and the 365-day runs; outputs in `ml/runs/`.
+6. `ml/analyse_staff.py`: writes `ml/numbers.json`, which holds every number quoted in the manuscript.
+
+Known limits: the NSGA-II and water-use scripts were re-implemented from the method description, so the front differs somewhat from earlier drafts (199 front designs, up to about 2,400 m3/yr). The Grasshopper definition in `simulation/gh/` and the comparison in `simulation/validation/` belong to an earlier version of the surface-temperature model and have not been re-run with the final parameters.

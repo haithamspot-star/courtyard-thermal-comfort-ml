@@ -1,0 +1,152 @@
+{
+ "roles": {
+  "optimum": {
+   "parking_edge": 1,
+   "parking_pos": 0.149,
+   "parking_shade": 1,
+   "tree_cover": 0.5,
+   "tree_radius": 2.045,
+   "tree_layout": 2,
+   "grass_cover": 0.008,
+   "water_cover": 0.082,
+   "paving_albedo": 0.113,
+   "shade_cover": 0.271,
+   "id": "opt",
+   "water": 2864.9661745766416,
+   "utci": 32.0182
+  },
+  "knee": {
+   "parking_edge": 1,
+   "parking_pos": 0.86,
+   "parking_shade": 1,
+   "tree_cover": 0.421,
+   "tree_radius": 2.69,
+   "tree_layout": 2,
+   "grass_cover": 0.008,
+   "water_cover": 0.0,
+   "paving_albedo": 0.1,
+   "shade_cover": 0.296,
+   "id": "knee",
+   "water": 1870.121015316462,
+   "utci": 32.0908
+  },
+  "nowater": {
+   "parking_edge": 1,
+   "parking_pos": 0.201,
+   "parking_shade": 1,
+   "tree_cover": 0.0,
+   "tree_radius": 3.349,
+   "tree_layout": 0,
+   "grass_cover": 0.0,
+   "water_cover": 0.0,
+   "paving_albedo": 0.117,
+   "shade_cover": 0.279,
+   "id": "front0",
+   "water": 0.0,
+   "utci": 32.8505
+  },
+  "coolest": {
+   "parking_edge": 1,
+   "parking_pos": 0.842,
+   "parking_shade": 1,
+   "tree_cover": 0.497,
+   "tree_radius": 2.736,
+   "tree_layout": 2,
+   "grass_cover": 0.008,
+   "water_cover": 0.025,
+   "paving_albedo": 0.114,
+   "shade_cover": 0.29,
+   "id": "front_cool",
+   "water": 2398.965778895909,
+   "utci": 32.0225
+  }
+ },
+ "front_resimulated": [
+  {
+   "id": 8000,
+   "utci_pred": 32.840003967285156,
+   "utci_mean": 32.8505,
+   "water_m3": 0.0
+  },
+  {
+   "id": 8001,
+   "utci_pred": 32.77522277832031,
+   "utci_mean": 32.7304,
+   "water_m3": 244.55070565476854
+  },
+  {
+   "id": 8002,
+   "utci_pred": 32.699790954589844,
+   "utci_mean": 32.6684,
+   "water_m3": 420.89045339184463
+  },
+  {
+   "id": 8003,
+   "utci_pred": 32.62388229370117,
+   "utci_mean": 32.5734,
+   "water_m3": 623.2029480000191
+  },
+  {
+   "id": 8004,
+   "utci_pred": 32.5522575378418,
+   "utci_mean": 32.5089,
+   "water_m3": 870.470626123082
+  },
+  {
+   "id": 8005,
+   "utci_pred": 32.49149703979492,
+   "utci_mean": 32.4081,
+   "water_m3": 1135.0058424189112
+  },
+  {
+   "id": 8006,
+   "utci_pred": 32.40493392944336,
+   "utci_mean": 32.2981,
+   "water_m3": 1287.735400097897
+  },
+  {
+   "id": 8007,
+   "utci_pred": 32.329917907714844,
+   "utci_mean": 32.2344,
+   "water_m3": 1469.4375154563127
+  },
+  {
+   "id": 8008,
+   "utci_pred": 32.255191802978516,
+   "utci_mean": 32.1917,
+   "water_m3": 1659.9596448519237
+  },
+  {
+   "id": 8009,
+   "utci_pred": 32.191078186035156,
+   "utci_mean": 32.0908,
+   "water_m3": 1870.121015316462
+  },
+  {
+   "id": 8010,
+   "utci_pred": 32.123409271240234,
+   "utci_mean": 32.0637,
+   "water_m3": 2135.9929775448823
+  },
+  {
+   "id": 8011,
+   "utci_pred": 32.06861877441406,
+   "utci_mean": 32.0225,
+   "water_m3": 2398.965778895909
+  }
+ ],
+ "nondominated_ids": [
+  8000,
+  8001,
+  8002,
+  8003,
+  8004,
+  8005,
+  8006,
+  8007,
+  8008,
+  8009,
+  8010,
+  8011
+ ]
+}

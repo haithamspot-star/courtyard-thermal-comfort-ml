@@ -1,2 +1,2 @@
 id,utci_mean,utci_14,utci_p90,utci_max_hour,utci_ped_mean,utci_park_mean,pct_ph_ge32,pct_ph_ge38,pct_pts_ge38_14,pct_pts_ge32_14,mrt_mean,sun_frac,svf,n_points,sec
-baseline,34.7065,35.7499,36.9642,36.7624,,34.7065,64.92,27.059,54.851,67.478,48.6603,0.5662,0.4483,12616,1.8
+baseline,34.1112,35.1217,36.2975,35.9744,,34.1112,58.454,12.741,38.99,55.366,46.2211,0.5662,0.4483,12616,1.7

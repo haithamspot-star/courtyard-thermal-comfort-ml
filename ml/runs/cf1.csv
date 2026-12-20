@@ -1,0 +1,2 @@
+id,utci_mean,utci_14,utci_p90,utci_max_hour,utci_ped_mean,utci_park_mean,pct_ph_ge32,pct_ph_ge38,pct_pts_ge38_14,pct_pts_ge32_14,mrt_mean,sun_frac,svf,n_points,sec
+cf_grass,32.8405,33.7488,35.3156,34.3567,33.0324,32.5238,39.931,3.823,9.726,39.157,41.0552,0.3864,0.3246,12616,1.7

@@ -1,0 +1,1312 @@
+{
+ "existing": {
+  "utci_mean": 34.1112,
+  "utci_14": 35.1217,
+  "utci_p90": 36.2975,
+  "utci_max_hour": 35.9744,
+  "utci_ped_mean": null,
+  "utci_park_mean": 34.1112,
+  "pct_ph_ge32": 58.454,
+  "pct_ph_ge38": 12.741,
+  "pct_pts_ge38_14": 38.99,
+  "pct_pts_ge32_14": 55.366,
+  "mrt_mean": 46.2211,
+  "sun_frac": 0.5662,
+  "svf": 0.4483,
+  "n_points": 12616.0,
+  "sec": 1.7,
+  "pointhours_ge38": 17681,
+  "hours_ge38_per_point": 1.4015,
+  "area_ge38_at14_m2": 4918.9784
+ },
+ "space": {
+  "min": 32.1872,
+  "max": 33.8646,
+  "median": 32.8957,
+  "red_min": 0.2466,
+  "red_max": 1.924,
+  "pct38_min": 1.734,
+  "pct38_max": 16.555,
+  "n_all_cooler": 1200
+ },
+ "spearman": {
+  "tree_cover": [
+   -0.783,
+   0.0
+  ],
+  "paving_albedo": [
+   0.503,
+   0.0
+  ],
+  "grass_cover": [
+   -0.201,
+   0.0
+  ],
+  "shade_cover": [
+   -0.12,
+   0.0
+  ],
+  "water_cover": [
+   -0.065,
+   0.0235
+  ],
+  "tree_radius": [
+   -0.002,
+   0.9434
+  ],
+  "parking_pos": [
+   0.036,
+   0.2137
+  ]
+ },
+ "canopy_minus_trees": 0.0675,
+ "model_design": {
+  "target": "utci_mean",
+  "featset": "design",
+  "features": [
+   "parking_pos",
+   "tree_cover",
+   "tree_radius",
+   "grass_cover",
+   "water_cover",
+   "paving_albedo",
+   "shade_cover",
+   "parking_edge=south",
+   "parking_edge=east",
+   "parking_edge=south+east",
+   "parking_shade=trees",
+   "parking_shade=canopy",
+   "tree_layout=even",
+   "tree_layout=west_faces",
+   "tree_layout=open_centres"
+  ],
+  "params": {
+   "max_depth": 3,
+   "eta": 0.1,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8,
+   "min_child_weight": 1
+  },
+  "n_trees": 1606,
+  "train": {
+   "R2": 1.0,
+   "RMSE": 0.0017,
+   "MAE": 0.0013,
+   "n": 840
+  },
+  "validation": {
+   "R2": 0.9863,
+   "RMSE": 0.0381,
+   "MAE": 0.0286,
+   "n": 180
+  },
+  "test": {
+   "R2": 0.983,
+   "RMSE": 0.0374,
+   "MAE": 0.0291,
+   "n": 180
+  },
+  "y_range": [
+   32.1872,
+   33.8646
+  ],
+  "y_sd": 0.3066,
+  "test_parking_edge=south": {
+   "R2": 0.9795,
+   "RMSE": 0.0402,
+   "MAE": 0.0314,
+   "n": 60
+  },
+  "test_parking_edge=east": {
+   "R2": 0.9889,
+   "RMSE": 0.0325,
+   "MAE": 0.0245,
+   "n": 49
+  },
+  "test_parking_edge=south+east": {
+   "R2": 0.9807,
+   "RMSE": 0.038,
+   "MAE": 0.0304,
+   "n": 71
+  },
+  "test_parking_shade=trees": {
+   "R2": 0.9791,
+   "RMSE": 0.0392,
+   "MAE": 0.0306,
+   "n": 90
+  },
+  "test_parking_shade=canopy": {
+   "R2": 0.9854,
+   "RMSE": 0.0354,
+   "MAE": 0.0276,
+   "n": 90
+  },
+  "test_tree_layout=even": {
+   "R2": 0.9787,
+   "RMSE": 0.0415,
+   "MAE": 0.0355,
+   "n": 60
+  },
+  "test_tree_layout=west_faces": {
+   "R2": 0.9778,
+   "RMSE": 0.0411,
+   "MAE": 0.0305,
+   "n": 60
+  },
+  "test_tree_layout=open_centres": {
+   "R2": 0.9912,
+   "RMSE": 0.028,
+   "MAE": 0.0212,
+   "n": 60
+  },
+  "shap_mean_abs": {
+   "tree_cover": 0.2054,
+   "paving_albedo": 0.1329,
+   "grass_cover": 0.0494,
+   "tree_layout": 0.0419,
+   "shade_cover": 0.04,
+   "parking_shade": 0.0346,
+   "water_cover": 0.0233,
+   "parking_edge": 0.0134,
+   "tree_radius": 0.01,
+   "parking_pos": 0.0052
+  },
+  "shap_bias": 32.9059
+ },
+ "model_design_layout": {
+  "target": "utci_mean",
+  "featset": "design+layout",
+  "features": [
+   "parking_pos",
+   "tree_cover",
+   "tree_radius",
+   "grass_cover",
+   "water_cover",
+   "paving_albedo",
+   "shade_cover",
+   "n_trees",
+   "tree_canopy_m2",
+   "canopy_m2",
+   "grass_m2",
+   "water_m2",
+   "paving_m2",
+   "parking_edge=south",
+   "parking_edge=east",
+   "parking_edge=south+east",
+   "parking_shade=trees",
+   "parking_shade=canopy",
+   "tree_layout=even",
+   "tree_layout=west_faces",
+   "tree_layout=open_centres"
+  ],
+  "params": {
+   "max_depth": 3,
+   "eta": 0.03,
+   "subsample": 0.8,
+   "colsample_bytree": 1.0,
+   "min_child_weight": 5
+  },
+  "n_trees": 2789,
+  "train": {
+   "R2": 0.9998,
+   "RMSE": 0.0045,
+   "MAE": 0.0035,
+   "n": 840
+  },
+  "validation": {
+   "R2": 0.986,
+   "RMSE": 0.0385,
+   "MAE": 0.0287,
+   "n": 180
+  },
+  "test": {
+   "R2": 0.9854,
+   "RMSE": 0.0346,
+   "MAE": 0.0272,
+   "n": 180
+  },
+  "y_range": [
+   32.1872,
+   33.8646
+  ],
+  "y_sd": 0.3066,
+  "test_parking_edge=south": {
+   "R2": 0.9833,
+   "RMSE": 0.0363,
+   "MAE": 0.0289,
+   "n": 60
+  },
+  "test_parking_edge=east": {
+   "R2": 0.9877,
+   "RMSE": 0.0342,
+   "MAE": 0.0266,
+   "n": 49
+  },
+  "test_parking_edge=south+east": {
+   "R2": 0.9851,
+   "RMSE": 0.0334,
+   "MAE": 0.0261,
+   "n": 71
+  },
+  "test_parking_shade=trees": {
+   "R2": 0.9872,
+   "RMSE": 0.0307,
+   "MAE": 0.0237,
+   "n": 90
+  },
+  "test_parking_shade=canopy": {
+   "R2": 0.9832,
+   "RMSE": 0.0381,
+   "MAE": 0.0306,
+   "n": 90
+  },
+  "test_tree_layout=even": {
+   "R2": 0.9828,
+   "RMSE": 0.0373,
+   "MAE": 0.0311,
+   "n": 60
+  },
+  "test_tree_layout=west_faces": {
+   "R2": 0.9824,
+   "RMSE": 0.0366,
+   "MAE": 0.0278,
+   "n": 60
+  },
+  "test_tree_layout=open_centres": {
+   "R2": 0.9903,
+   "RMSE": 0.0294,
+   "MAE": 0.0227,
+   "n": 60
+  },
+  "shap_mean_abs": {
+   "tree_cover": 0.2049,
+   "paving_albedo": 0.1326,
+   "paving_m2": 0.0482,
+   "tree_layout": 0.0409,
+   "canopy_m2": 0.0339,
+   "shade_cover": 0.0283,
+   "water_cover": 0.0097,
+   "parking_edge": 0.0097,
+   "grass_cover": 0.0075,
+   "tree_radius": 0.007,
+   "water_m2": 0.0059,
+   "n_trees": 0.0043,
+   "parking_pos": 0.004,
+   "tree_canopy_m2": 0.0022,
+   "grass_m2": 0.0009,
+   "parking_shade": 0.0
+  },
+  "shap_bias": 32.9053
+ },
+ "cand": {
+  "best": 32.0182,
+  "worst40": 32.0433,
+  "mae": 0.0258,
+  "bias": -0.0258,
+  "best_sampled": 32.1872
+ },
+ "ga": {
+  "evaluated": 6993,
+  "gen70_gap": 0.0138,
+  "last10_improve": 0.0011
+ },
+ "roles": {
+  "optimum": {
+   "parking_edge": 1,
+   "parking_pos": 0.149,
+   "parking_shade": 1,
+   "tree_cover": 0.5,
+   "tree_radius": 2.045,
+   "tree_layout": 2,
+   "grass_cover": 0.008,
+   "water_cover": 0.082,
+   "paving_albedo": 0.113,
+   "shade_cover": 0.271,
+   "id": "opt",
+   "water": 2864.9662,
+   "utci": 32.0182
+  },
+  "knee": {
+   "parking_edge": 1,
+   "parking_pos": 0.86,
+   "parking_shade": 1,
+   "tree_cover": 0.421,
+   "tree_radius": 2.69,
+   "tree_layout": 2,
+   "grass_cover": 0.008,
+   "water_cover": 0.0,
+   "paving_albedo": 0.1,
+   "shade_cover": 0.296,
+   "id": "knee",
+   "water": 1870.121,
+   "utci": 32.0908
+  },
+  "nowater": {
+   "parking_edge": 1,
+   "parking_pos": 0.201,
+   "parking_shade": 1,
+   "tree_cover": 0.0,
+   "tree_radius": 3.349,
+   "tree_layout": 0,
+   "grass_cover": 0.0,
+   "water_cover": 0.0,
+   "paving_albedo": 0.117,
+   "shade_cover": 0.279,
+   "id": "front0",
+   "water": 0.0,
+   "utci": 32.8505
+  },
+  "coolest": {
+   "parking_edge": 1,
+   "parking_pos": 0.842,
+   "parking_shade": 1,
+   "tree_cover": 0.497,
+   "tree_radius": 2.736,
+   "tree_layout": 2,
+   "grass_cover": 0.008,
+   "water_cover": 0.025,
+   "paving_albedo": 0.114,
+   "shade_cover": 0.29,
+   "id": "front_cool",
+   "water": 2398.9658,
+   "utci": 32.0225
+  }
+ },
+ "realised": {
+  "optimum": {
+   "n_bays": 226,
+   "parking_ok": 1,
+   "parking_capacity": 268,
+   "open_m2": 12616.0,
+   "parking_m2": 4757.0,
+   "grass_m2": 40.0,
+   "water_m2": 407.0,
+   "paving_m2": 7412.0,
+   "n_trees": 189,
+   "tree_canopy_m2": 2483.1234,
+   "canopy_m2": 4048.0,
+   "site_coverage": 0.2878,
+   "far": 3.454,
+   "water": 2864.9662,
+   "a_tree": 2456.1234,
+   "a_grass": 40.0,
+   "a_water": 407.0,
+   "n_pergola_cells": 1225,
+   "n_park_canopy": 2823
+  },
+  "knee": {
+   "n_bays": 226,
+   "parking_ok": 1,
+   "parking_capacity": 268,
+   "open_m2": 12616.0,
+   "parking_m2": 4758.0,
+   "grass_m2": 40.0,
+   "water_m2": 0.0,
+   "paving_m2": 7818.0,
+   "n_trees": 92,
+   "tree_canopy_m2": 2091.4248,
+   "canopy_m2": 4279.0,
+   "site_coverage": 0.2878,
+   "far": 3.454,
+   "water": 1870.121,
+   "a_tree": 2062.4248,
+   "a_grass": 40.0,
+   "a_water": 0.0,
+   "n_pergola_cells": 1458,
+   "n_park_canopy": 2821
+  },
+  "nowater": {
+   "n_bays": 226,
+   "parking_ok": 1,
+   "parking_capacity": 268,
+   "open_m2": 12616.0,
+   "parking_m2": 4757.0,
+   "grass_m2": 0.0,
+   "water_m2": 0.0,
+   "paving_m2": 7859.0,
+   "n_trees": 0,
+   "tree_canopy_m2": 0,
+   "canopy_m2": 4209.0,
+   "site_coverage": 0.2878,
+   "far": 3.454,
+   "water": 0.0,
+   "a_tree": 0.0,
+   "a_grass": 0.0,
+   "a_water": 0.0,
+   "n_pergola_cells": 1386,
+   "n_park_canopy": 2823
+  },
+  "coolest": {
+   "n_bays": 226,
+   "parking_ok": 1,
+   "parking_capacity": 268,
+   "open_m2": 12616.0,
+   "parking_m2": 4758.0,
+   "grass_m2": 40.0,
+   "water_m2": 124.0,
+   "paving_m2": 7694.0,
+   "n_trees": 105,
+   "tree_canopy_m2": 2469.2858,
+   "canopy_m2": 4214.0,
+   "site_coverage": 0.2878,
+   "far": 3.454,
+   "water": 2398.9658,
+   "a_tree": 2438.2858,
+   "a_grass": 40.0,
+   "a_water": 124.0,
+   "n_pergola_cells": 1393,
+   "n_park_canopy": 2821
+  }
+ },
+ "table1": {
+  "opt": {
+   "utci_mean": 32.0182,
+   "utci_14": 32.8659,
+   "utci_p90": 33.9022,
+   "utci_max_hour": 33.4761,
+   "utci_ped_mean": 31.9875,
+   "utci_park_mean": 32.0689,
+   "pct_ph_ge32": 26.301,
+   "pct_ph_ge38": 2.224,
+   "pct_pts_ge38_14": 2.949,
+   "pct_pts_ge32_14": 25.594,
+   "mrt_mean": 37.713,
+   "sun_frac": 0.2587,
+   "svf": 0.2207,
+   "n_points": 12616.0,
+   "sec": 4.2
+  },
+  "knee": {
+   "utci_mean": 32.0908,
+   "utci_14": 32.9815,
+   "utci_p90": 33.9884,
+   "utci_max_hour": 33.6309,
+   "utci_ped_mean": 32.0831,
+   "utci_park_mean": 32.1035,
+   "pct_ph_ge32": 26.745,
+   "pct_ph_ge38": 2.108,
+   "pct_pts_ge38_14": 2.259,
+   "pct_pts_ge32_14": 26.482,
+   "mrt_mean": 38.0134,
+   "sun_frac": 0.2649,
+   "svf": 0.2193,
+   "n_points": 12616.0,
+   "sec": 3.2
+  }
+ },
+ "key_sim": {
+  "best_sampled": {
+   "utci_mean": 32.1872,
+   "utci_14": 33.0817,
+   "utci_p90": 34.1799,
+   "utci_max_hour": 33.6762,
+   "utci_ped_mean": 32.2952,
+   "utci_park_mean": 32.0087,
+   "pct_ph_ge32": 31.976,
+   "pct_ph_ge38": 2.143,
+   "pct_pts_ge38_14": 5.445,
+   "pct_pts_ge32_14": 34.321,
+   "mrt_mean": 38.3824,
+   "sun_frac": 0.2816,
+   "svf": 0.2557,
+   "n_points": 12616.0,
+   "sec": 3.9
+  },
+  "median_sampled": {
+   "utci_mean": 32.896,
+   "utci_14": 33.9829,
+   "utci_p90": 35.2358,
+   "utci_max_hour": 34.5407,
+   "utci_ped_mean": 33.2849,
+   "utci_park_mean": 32.2475,
+   "pct_ph_ge32": 46.185,
+   "pct_ph_ge38": 5.481,
+   "pct_pts_ge38_14": 11.248,
+   "pct_pts_ge32_14": 56.302,
+   "mrt_mean": 41.2603,
+   "sun_frac": 0.3441,
+   "svf": 0.2958,
+   "n_points": 12616.0,
+   "sec": 4.5
+  },
+  "worst_sampled": {
+   "utci_mean": 33.8646,
+   "utci_14": 35.1755,
+   "utci_p90": 37.5585,
+   "utci_max_hour": 35.8788,
+   "utci_ped_mean": 34.412,
+   "utci_park_mean": 32.952,
+   "pct_ph_ge32": 54.808,
+   "pct_ph_ge38": 15.604,
+   "pct_pts_ge38_14": 25.721,
+   "pct_pts_ge32_14": 65.845,
+   "mrt_mean": 45.2255,
+   "sun_frac": 0.4129,
+   "svf": 0.3325,
+   "n_points": 12616.0,
+   "sec": 4.7
+  },
+  "ref": {
+   "utci_mean": 32.8865,
+   "utci_14": 33.9481,
+   "utci_p90": 35.0441,
+   "utci_max_hour": 34.6228,
+   "utci_ped_mean": 32.9709,
+   "utci_park_mean": 32.746,
+   "pct_ph_ge32": 45.286,
+   "pct_ph_ge38": 5.381,
+   "pct_pts_ge38_14": 12.167,
+   "pct_pts_ge32_14": 54.249,
+   "mrt_mean": 41.2227,
+   "sun_frac": 0.3535,
+   "svf": 0.2906,
+   "n_points": 12616.0,
+   "sec": 5.0
+  },
+  "optimised": {
+   "utci_mean": 32.0182,
+   "utci_14": 32.8659,
+   "utci_p90": 33.9022,
+   "utci_max_hour": 33.4761,
+   "utci_ped_mean": 31.9875,
+   "utci_park_mean": 32.0689,
+   "pct_ph_ge32": 26.301,
+   "pct_ph_ge38": 2.224,
+   "pct_pts_ge38_14": 2.949,
+   "pct_pts_ge32_14": 25.594,
+   "mrt_mean": 37.713,
+   "sun_frac": 0.2587,
+   "svf": 0.2207,
+   "n_points": 12616.0,
+   "sec": 5.2
+  }
+ },
+ "front_sim": [
+  {
+   "id": 8000,
+   "parking_edge": 1,
+   "parking_pos": 0.201,
+   "parking_shade": 1,
+   "tree_cover": 0.0,
+   "tree_radius": 3.349,
+   "tree_layout": 0,
+   "grass_cover": 0.0,
+   "water_cover": 0.0,
+   "paving_albedo": 0.117,
+   "shade_cover": 0.279,
+   "utci_pred": 32.84,
+   "water_m3": 0.0,
+   "utci_mean": 32.8505,
+   "utci_14": 33.7749,
+   "utci_p90": 35.6166,
+   "utci_max_hour": 34.4239,
+   "utci_ped_mean": 33.079,
+   "utci_park_mean": 32.4729,
+   "pct_ph_ge32": 38.469,
+   "pct_ph_ge38": 7.153,
+   "pct_pts_ge38_14": 20.426,
+   "pct_pts_ge32_14": 36.501,
+   "mrt_mean": 41.1011,
+   "sun_frac": 0.3749,
+   "svf": 0.3186,
+   "n_points": 12616,
+   "sec": 3.2
+  },
+  {
+   "id": 8001,
+   "parking_edge": 1,
+   "parking_pos": 0.38,
+   "parking_shade": 1,
+   "tree_cover": 0.049,
+   "tree_radius": 3.249,
+   "tree_layout": 0,
+   "grass_cover": 0.0,
+   "water_cover": 0.005,
+   "paving_albedo": 0.101,
+   "shade_cover": 0.279,
+   "utci_pred": 32.7752,
+   "water_m3": 244.5507,
+   "utci_mean": 32.7304,
+   "utci_14": 33.63,
+   "utci_p90": 35.3866,
+   "utci_max_hour": 34.2919,
+   "utci_ped_mean": 32.9208,
+   "utci_park_mean": 32.4157,
+   "pct_ph_ge32": 36.609,
+   "pct_ph_ge38": 5.606,
+   "pct_pts_ge38_14": 16.455,
+   "pct_pts_ge32_14": 34.964,
+   "mrt_mean": 40.6092,
+   "sun_frac": 0.36,
+   "svf": 0.3089,
+   "n_points": 12616,
+   "sec": 3.5
+  },
+  {
+   "id": 8002,
+   "parking_edge": 1,
+   "parking_pos": 0.204,
+   "parking_shade": 1,
+   "tree_cover": 0.086,
+   "tree_radius": 2.901,
+   "tree_layout": 0,
+   "grass_cover": 0.0,
+   "water_cover": 0.006,
+   "paving_albedo": 0.1,
+   "shade_cover": 0.274,
+   "utci_pred": 32.6998,
+   "water_m3": 420.8905,
+   "utci_mean": 32.6684,
+   "utci_14": 33.5685,
+   "utci_p90": 35.3163,
+   "utci_max_hour": 34.2514,
+   "utci_ped_mean": 32.8354,
+   "utci_park_mean": 32.3925,
+   "pct_ph_ge32": 35.589,
+   "pct_ph_ge38": 5.399,
+   "pct_pts_ge38_14": 15.932,
+   "pct_pts_ge32_14": 34.139,
+   "mrt_mean": 40.3555,
+   "sun_frac": 0.35,
+   "svf": 0.3038,
+   "n_points": 12616,
+   "sec": 3.8
+  },
+  {
+   "id": 8003,
+   "parking_edge": 1,
+   "parking_pos": 0.144,
+   "parking_shade": 1,
+   "tree_cover": 0.145,
+   "tree_radius": 3.749,
+   "tree_layout": 0,
+   "grass_cover": 0.0,
+   "water_cover": 0.0,
+   "paving_albedo": 0.115,
+   "shade_cover": 0.289,
+   "utci_pred": 32.6239,
+   "water_m3": 623.2029,
+   "utci_mean": 32.5734,
+   "utci_14": 33.4742,
+   "utci_p90": 35.0637,
+   "utci_max_hour": 34.1535,
+   "utci_ped_mean": 32.7229,
+   "utci_park_mean": 32.3264,
+   "pct_ph_ge32": 34.051,
+   "pct_ph_ge38": 5.446,
+   "pct_pts_ge38_14": 15.797,
+   "pct_pts_ge32_14": 32.364,
+   "mrt_mean": 39.9679,
+   "sun_frac": 0.3314,
+   "svf": 0.2908,
+   "n_points": 12616,
+   "sec": 4.0
+  },
+  {
+   "id": 8004,
+   "parking_edge": 1,
+   "parking_pos": 0.074,
+   "parking_shade": 1,
+   "tree_cover": 0.178,
+   "tree_radius": 3.396,
+   "tree_layout": 0,
+   "grass_cover": 0.0,
+   "water_cover": 0.013,
+   "paving_albedo": 0.115,
+   "shade_cover": 0.287,
+   "utci_pred": 32.5523,
+   "water_m3": 870.4706,
+   "utci_mean": 32.5089,
+   "utci_14": 33.4323,
+   "utci_p90": 34.8895,
+   "utci_max_hour": 34.0928,
+   "utci_ped_mean": 32.6196,
+   "utci_park_mean": 32.326,
+   "pct_ph_ge32": 33.231,
+   "pct_ph_ge38": 5.043,
+   "pct_pts_ge38_14": 14.069,
+   "pct_pts_ge32_14": 32.031,
+   "mrt_mean": 39.708,
+   "sun_frac": 0.3237,
+   "svf": 0.284,
+   "n_points": 12616,
+   "sec": 4.1
+  },
+  {
+   "id": 8005,
+   "parking_edge": 0,
+   "parking_pos": 0.838,
+   "parking_shade": 1,
+   "tree_cover": 0.254,
+   "tree_radius": 2.7,
+   "tree_layout": 2,
+   "grass_cover": 0.0,
+   "water_cover": 0.003,
+   "paving_albedo": 0.115,
+   "shade_cover": 0.273,
+   "utci_pred": 32.4915,
+   "water_m3": 1135.0058,
+   "utci_mean": 32.4081,
+   "utci_14": 33.3275,
+   "utci_p90": 34.575,
+   "utci_max_hour": 33.9935,
+   "utci_ped_mean": 32.5217,
+   "utci_park_mean": 32.2188,
+   "pct_ph_ge32": 31.668,
+   "pct_ph_ge38": 3.447,
+   "pct_pts_ge38_14": 7.49,
+   "pct_pts_ge32_14": 30.763,
+   "mrt_mean": 39.3031,
+   "sun_frac": 0.3117,
+   "svf": 0.2536,
+   "n_points": 12616,
+   "sec": 4.6
+  },
+  {
+   "id": 8006,
+   "parking_edge": 0,
+   "parking_pos": 0.866,
+   "parking_shade": 1,
+   "tree_cover": 0.293,
+   "tree_radius": 2.76,
+   "tree_layout": 2,
+   "grass_cover": 0.0,
+   "water_cover": 0.0,
+   "paving_albedo": 0.1,
+   "shade_cover": 0.279,
+   "utci_pred": 32.4049,
+   "water_m3": 1287.7354,
+   "utci_mean": 32.2981,
+   "utci_14": 33.1916,
+   "utci_p90": 34.3571,
+   "utci_max_hour": 33.8809,
+   "utci_ped_mean": 32.3601,
+   "utci_park_mean": 32.1946,
+   "pct_ph_ge32": 29.98,
+   "pct_ph_ge38": 2.496,
+   "pct_pts_ge38_14": 2.988,
+   "pct_pts_ge32_14": 29.225,
+   "mrt_mean": 38.8568,
+   "sun_frac": 0.2978,
+   "svf": 0.2417,
+   "n_points": 12616,
+   "sec": 4.8
+  },
+  {
+   "id": 8007,
+   "parking_edge": 0,
+   "parking_pos": 0.88,
+   "parking_shade": 1,
+   "tree_cover": 0.327,
+   "tree_radius": 2.839,
+   "tree_layout": 2,
+   "grass_cover": 0.006,
+   "water_cover": 0.003,
+   "paving_albedo": 0.1,
+   "shade_cover": 0.287,
+   "utci_pred": 32.3299,
+   "water_m3": 1469.4375,
+   "utci_mean": 32.2344,
+   "utci_14": 33.1484,
+   "utci_p90": 34.2175,
+   "utci_max_hour": 33.8048,
+   "utci_ped_mean": 32.2834,
+   "utci_park_mean": 32.1526,
+   "pct_ph_ge32": 29.066,
+   "pct_ph_ge38": 2.229,
+   "pct_pts_ge38_14": 1.886,
+   "pct_pts_ge32_14": 28.805,
+   "mrt_mean": 38.5981,
+   "sun_frac": 0.2883,
+   "svf": 0.2346,
+   "n_points": 12616,
+   "sec": 4.6
+  },
+  {
+   "id": 8008,
+   "parking_edge": 0,
+   "parking_pos": 0.865,
+   "parking_shade": 1,
+   "tree_cover": 0.373,
+   "tree_radius": 2.704,
+   "tree_layout": 2,
+   "grass_cover": 0.006,
+   "water_cover": 0.0,
+   "paving_albedo": 0.106,
+   "shade_cover": 0.274,
+   "utci_pred": 32.2552,
+   "water_m3": 1659.9596,
+   "utci_mean": 32.1917,
+   "utci_14": 33.1124,
+   "utci_p90": 34.0935,
+   "utci_max_hour": 33.7839,
+   "utci_ped_mean": 32.2314,
+   "utci_park_mean": 32.1254,
+   "pct_ph_ge32": 28.251,
+   "pct_ph_ge38": 2.324,
+   "pct_pts_ge38_14": 2.394,
+   "pct_pts_ge32_14": 28.186,
+   "mrt_mean": 38.4232,
+   "sun_frac": 0.2796,
+   "svf": 0.2292,
+   "n_points": 12616,
+   "sec": 5.0
+  },
+  {
+   "id": 8009,
+   "parking_edge": 1,
+   "parking_pos": 0.86,
+   "parking_shade": 1,
+   "tree_cover": 0.421,
+   "tree_radius": 2.69,
+   "tree_layout": 2,
+   "grass_cover": 0.008,
+   "water_cover": 0.0,
+   "paving_albedo": 0.1,
+   "shade_cover": 0.296,
+   "utci_pred": 32.1911,
+   "water_m3": 1870.121,
+   "utci_mean": 32.0908,
+   "utci_14": 32.9815,
+   "utci_p90": 33.9884,
+   "utci_max_hour": 33.6309,
+   "utci_ped_mean": 32.0831,
+   "utci_park_mean": 32.1035,
+   "pct_ph_ge32": 26.745,
+   "pct_ph_ge38": 2.108,
+   "pct_pts_ge38_14": 2.259,
+   "pct_pts_ge32_14": 26.482,
+   "mrt_mean": 38.0134,
+   "sun_frac": 0.2649,
+   "svf": 0.2193,
+   "n_points": 12616,
+   "sec": 5.3
+  },
+  {
+   "id": 8010,
+   "parking_edge": 1,
+   "parking_pos": 0.929,
+   "parking_shade": 1,
+   "tree_cover": 0.482,
+   "tree_radius": 2.801,
+   "tree_layout": 2,
+   "grass_cover": 0.008,
+   "water_cover": 0.0,
+   "paving_albedo": 0.103,
+   "shade_cover": 0.269,
+   "utci_pred": 32.1234,
+   "water_m3": 2135.993,
+   "utci_mean": 32.0637,
+   "utci_14": 32.9904,
+   "utci_p90": 33.9858,
+   "utci_max_hour": 33.6613,
+   "utci_ped_mean": 32.0739,
+   "utci_park_mean": 32.0467,
+   "pct_ph_ge32": 26.276,
+   "pct_ph_ge38": 2.135,
+   "pct_pts_ge38_14": 2.457,
+   "pct_pts_ge32_14": 26.617,
+   "mrt_mean": 37.9043,
+   "sun_frac": 0.2602,
+   "svf": 0.2157,
+   "n_points": 12616,
+   "sec": 5.3
+  },
+  {
+   "id": 8011,
+   "parking_edge": 1,
+   "parking_pos": 0.842,
+   "parking_shade": 1,
+   "tree_cover": 0.497,
+   "tree_radius": 2.736,
+   "tree_layout": 2,
+   "grass_cover": 0.008,
+   "water_cover": 0.025,
+   "paving_albedo": 0.114,
+   "shade_cover": 0.29,
+   "utci_pred": 32.0686,
+   "water_m3": 2398.9658,
+   "utci_mean": 32.0225,
+   "utci_14": 32.9373,
+   "utci_p90": 33.9386,
+   "utci_max_hour": 33.5822,
+   "utci_ped_mean": 32.0209,
+   "utci_park_mean": 32.0252,
+   "pct_ph_ge32": 25.837,
+   "pct_ph_ge38": 2.337,
+   "pct_pts_ge38_14": 3.25,
+   "pct_pts_ge32_14": 25.943,
+   "mrt_mean": 37.7363,
+   "sun_frac": 0.2543,
+   "svf": 0.2131,
+   "n_points": 12616,
+   "sec": 5.2
+  }
+ ],
+ "front_stats": {
+  "mae": 0.0613,
+  "n_cooler_than_pred": 11,
+  "n_nondominated": 12
+ },
+ "nsga2": {
+  "evaluated": 8971,
+  "front": 199,
+  "hv_growth_pct": 21.0312,
+  "hv_last20_change_pct": 0.2921,
+  "front_water_max": 2398.9658
+ },
+ "sample_water": {
+  "min": 483.8383,
+  "max": 7307.8963,
+  "median": 4051.1304
+ },
+ "median_design_water": 4096.5888,
+ "shapley": {
+  "total": 2.093,
+  "all_off_equals_existing": true,
+  "measures": {
+   "parking_canopy": {
+    "shapley": 0.8941,
+    "pct": 42.7195,
+    "alone": 0.9867,
+    "added_last": 0.8038
+   },
+   "paving_albedo": {
+    "shapley": 0.0097,
+    "pct": 0.465,
+    "alone": 0.0138,
+    "added_last": 0.0062
+   },
+   "grass": {
+    "shapley": -0.0006,
+    "pct": -0.0283,
+    "alone": 0.0007,
+    "added_last": -0.0015
+   },
+   "water": {
+    "shapley": 0.0351,
+    "pct": 1.6785,
+    "alone": 0.0726,
+    "added_last": -0.0036
+   },
+   "pergolas": {
+    "shapley": 0.2165,
+    "pct": 10.3426,
+    "alone": 0.2598,
+    "added_last": 0.1703
+   },
+   "trees": {
+    "shapley": 0.9381,
+    "pct": 44.8227,
+    "alone": 1.0801,
+    "added_last": 0.7952
+   }
+  }
+ },
+ "steps": {
+  "S0": 33.1245,
+  "S1": 33.1122,
+  "S2": 33.1117,
+  "S3": 33.0446,
+  "S4": 32.8134,
+  "S5": 32.0182
+ },
+ "local": {
+  "opt": {
+   "mean": 2.093,
+   "peak_hour": 11,
+   "peak_hour_val": 2.8902,
+   "median": 1.9424,
+   "p90_of_gain": 4.3321,
+   "best_point": 6.4205,
+   "p90_gain_14": 6.858,
+   "best_point_hour": 7.6234,
+   "best_hour": 12136,
+   "best_xy": [
+    114.5,
+    106.5
+   ],
+   "from_to": [
+    36.7301,
+    29.1067
+   ],
+   "gt3_pct": 28.551,
+   "gt4_pct": 13.8237,
+   "pct38": [
+    12.7407,
+    2.2237
+   ],
+   "area38_14": [
+    38.9902,
+    2.9486
+   ],
+   "sun_frac": [
+    0.5662,
+    0.2587
+   ]
+  },
+  "knee": {
+   "mean": 2.0205,
+   "peak_hour": 10,
+   "peak_hour_val": 2.758,
+   "median": 1.735,
+   "p90_of_gain": 4.4089,
+   "best_point": 6.4091,
+   "p90_gain_14": 6.9077,
+   "best_point_hour": 7.5324,
+   "best_hour": 12266,
+   "best_xy": [
+    114.5,
+    107.5
+   ],
+   "from_to": [
+    37.3935,
+    29.8612
+   ],
+   "gt3_pct": 28.559,
+   "gt4_pct": 14.8542,
+   "pct38": [
+    12.7407,
+    2.1077
+   ],
+   "area38_14": [
+    38.9902,
+    2.259
+   ],
+   "sun_frac": [
+    0.5662,
+    0.2649
+   ]
+  }
+ },
+ "knee_ped_park": {
+  "ped": 32.0831,
+  "park": 32.1035
+ },
+ "sens": {
+  "ref": {
+   "baseline": 34.1112,
+   "opt": 32.0182,
+   "knee": 32.0908
+  },
+  "s01_facade_air": {
+   "baseline": 33.8208,
+   "opt": 31.6035,
+   "knee": 31.6756
+  },
+  "s02_facade_alb015": {
+   "baseline": 34.1589,
+   "opt": 32.0863,
+   "knee": 32.1589
+  },
+  "s03_H36": {
+   "baseline": 34.3362,
+   "opt": 32.1635,
+   "knee": 32.2453
+  },
+  "s04_H48": {
+   "baseline": 33.9423,
+   "opt": 31.9092,
+   "knee": 31.9748
+  },
+  "s05_shade_m14": {
+   "baseline": 34.0623,
+   "opt": 31.936,
+   "knee": 32.008
+  },
+  "s06_shade_p04": {
+   "baseline": 34.16,
+   "opt": 32.1004,
+   "knee": 32.1735
+  },
+  "s07_grass0": {
+   "baseline": 34.1112,
+   "opt": 32.018,
+   "knee": 32.0905
+  },
+  "s08_grass06": {
+   "baseline": 34.1112,
+   "opt": 32.019,
+   "knee": 32.0915
+  },
+  "s09_asph005": {
+   "baseline": 33.8766,
+   "opt": 31.9732,
+   "knee": 32.0481
+  },
+  "s10_asph020": {
+   "baseline": 34.3789,
+   "opt": 32.0697,
+   "knee": 32.1395
+  },
+  "s11_tau005": {
+   "baseline": 34.1112,
+   "opt": 32.0587,
+   "knee": 32.127
+  },
+  "s12_tau015": {
+   "baseline": 34.1112,
+   "opt": 32.1394,
+   "knee": 32.1993
+  },
+  "s13_suburban": {
+   "baseline": 32.4516,
+   "opt": 30.443,
+   "knee": 30.5121
+  },
+  "s14_wind_half": {
+   "baseline": 34.7161,
+   "opt": 32.5802,
+   "knee": 32.6545
+  },
+  "s15_abs057": {
+   "baseline": 33.4416,
+   "opt": 31.7062,
+   "knee": 31.7778
+  },
+  "s16_abs084": {
+   "baseline": 34.8299,
+   "opt": 32.3532,
+   "knee": 32.4269
+  }
+ },
+ "counterfactual": {
+  "grass_cover": 0.297,
+  "water": 1873.6276,
+  "cf1": 32.8405,
+  "cf2": 32.6618,
+  "knee": 32.0908,
+  "d1": 0.7497,
+  "d2": 0.571
+ },
+ "year_cols": [
+  "month",
+  "day",
+  "baseline",
+  "front0",
+  "front_cool",
+  "knee",
+  "opt"
+ ],
+ "year": {
+  "hot_day": [
+   8,
+   15
+  ],
+  "hot_row": {
+   "baseline": [
+    37.0275,
+    45.331
+   ],
+   "front0": [
+    35.9288,
+    30.107
+   ],
+   "knee": [
+    35.2155,
+    20.602
+   ],
+   "opt": [
+    35.207,
+    19.623
+   ],
+   "front_cool": [
+    35.146,
+    19.271
+   ],
+   "air_max": 33.2,
+   "ghi": 6.966
+  },
+  "design_day": {
+   "baseline": [
+    34.1112,
+    12.741
+   ],
+   "front0": [
+    32.8505,
+    7.153
+   ],
+   "knee": [
+    32.0908,
+    2.108
+   ],
+   "opt": [
+    32.0182,
+    2.224
+   ],
+   "front_cool": [
+    32.0225,
+    2.337
+   ],
+   "air_max": 30.6,
+   "ghi": 7.478
+  },
+  "max_red_day": [
+   4,
+   14
+  ],
+  "max_red_row": {
+   "baseline": [
+    24.8741,
+    0.0
+   ],
+   "front0": [
+    23.482,
+    0.0
+   ],
+   "knee": [
+    22.5464,
+    0.0
+   ],
+   "opt": [
+    22.5532,
+    0.0
+   ],
+   "front_cool": [
+    22.4783,
+    0.0
+   ],
+   "air_max": 27.4,
+   "ghi": 6.566
+  },
+  "n_days_ex_ge32": 108,
+  "max_red_ge32_day": [
+   6,
+   15
+  ],
+  "max_red_ge32_row": {
+   "baseline": [
+    32.2481,
+    0.0
+   ],
+   "front0": [
+    30.9192,
+    0.0
+   ],
+   "knee": [
+    30.1185,
+    0.0
+   ],
+   "opt": [
+    30.0332,
+    0.0
+   ],
+   "front_cool": [
+    30.045,
+    0.0
+   ],
+   "air_max": 29.0,
+   "ghi": 7.384
+  },
+  "summer_mean_red": 1.8883,
+  "summer_red_min": 1.4846,
+  "summer_red_max": 2.1296,
+  "knee_days_ge32": 50,
+  "opt_days_ge32": 49,
+  "order_holds_every_day": false,
+  "hot_red_knee": 1.812,
+  "hot_red_opt": 1.8205,
+  "maxred_knee": 2.3277,
+  "maxred_opt": 2.3209
+ }
+}

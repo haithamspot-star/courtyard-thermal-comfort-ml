@@ -1,7 +1,0 @@
-id,label,parking_edge,parking_pos,parking_shade,tree_cover,tree_radius,tree_layout,grass_cover,water_cover,paving_albedo,shade_cover
-S0,"S0 organised parking (shaded), dark paving",1,0.105,1,0.0,2.071,2,0.0,0.0,0.12,0.0
-S1,S1 + paving albedo,1,0.105,1,0.0,2.071,2,0.0,0.0,0.1,0.0
-S2,S2 + grass,1,0.105,1,0.0,2.071,2,0.522,0.0,0.1,0.0
-S3,S3 + water,1,0.105,1,0.0,2.071,2,0.522,0.08,0.1,0.0
-S4,S4 + pergolas,1,0.105,1,0.0,2.071,2,0.522,0.08,0.1,0.29
-S5,S5 + trees (= optimised),1,0.105,1,0.5,2.071,2,0.522,0.08,0.1,0.29

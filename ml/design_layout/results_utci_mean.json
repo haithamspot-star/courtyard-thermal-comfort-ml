@@ -29,97 +29,97 @@
   "eta": 0.03,
   "subsample": 0.8,
   "colsample_bytree": 1.0,
-  "min_child_weight": 1
+  "min_child_weight": 5
  },
- "n_trees": 2777,
+ "n_trees": 2789,
  "train": {
   "R2": 0.9998,
-  "RMSE": 0.0038,
-  "MAE": 0.003,
+  "RMSE": 0.0045,
+  "MAE": 0.0035,
   "n": 840
  },
  "validation": {
-  "R2": 0.9859,
-  "RMSE": 0.0386,
-  "MAE": 0.0299,
+  "R2": 0.986,
+  "RMSE": 0.0385,
+  "MAE": 0.0287,
   "n": 180
  },
  "test": {
-  "R2": 0.9863,
-  "RMSE": 0.0338,
-  "MAE": 0.0268,
+  "R2": 0.9854,
+  "RMSE": 0.0346,
+  "MAE": 0.0272,
   "n": 180
  },
  "y_range": [
-  32.6197,
-  34.2818
+  32.1872,
+  33.8646
  ],
- "y_sd": 0.30633612459372817,
+ "y_sd": 0.30657645716145043,
  "test_parking_edge=south": {
-  "R2": 0.9839,
-  "RMSE": 0.0356,
+  "R2": 0.9833,
+  "RMSE": 0.0363,
   "MAE": 0.0289,
   "n": 60
  },
  "test_parking_edge=east": {
-  "R2": 0.99,
-  "RMSE": 0.0305,
-  "MAE": 0.0243,
+  "R2": 0.9877,
+  "RMSE": 0.0342,
+  "MAE": 0.0266,
   "n": 49
  },
  "test_parking_edge=south+east": {
-  "R2": 0.9852,
-  "RMSE": 0.0343,
-  "MAE": 0.0268,
+  "R2": 0.9851,
+  "RMSE": 0.0334,
+  "MAE": 0.0261,
   "n": 71
  },
  "test_parking_shade=trees": {
-  "R2": 0.9876,
-  "RMSE": 0.0305,
-  "MAE": 0.0239,
+  "R2": 0.9872,
+  "RMSE": 0.0307,
+  "MAE": 0.0237,
   "n": 90
  },
  "test_parking_shade=canopy": {
-  "R2": 0.9843,
-  "RMSE": 0.0368,
-  "MAE": 0.0297,
+  "R2": 0.9832,
+  "RMSE": 0.0381,
+  "MAE": 0.0306,
   "n": 90
  },
  "test_tree_layout=even": {
-  "R2": 0.985,
-  "RMSE": 0.0356,
-  "MAE": 0.0293,
+  "R2": 0.9828,
+  "RMSE": 0.0373,
+  "MAE": 0.0311,
   "n": 60
  },
  "test_tree_layout=west_faces": {
-  "R2": 0.9834,
-  "RMSE": 0.0352,
-  "MAE": 0.027,
+  "R2": 0.9824,
+  "RMSE": 0.0366,
+  "MAE": 0.0278,
   "n": 60
  },
  "test_tree_layout=open_centres": {
-  "R2": 0.9898,
-  "RMSE": 0.0303,
-  "MAE": 0.0241,
+  "R2": 0.9903,
+  "RMSE": 0.0294,
+  "MAE": 0.0227,
   "n": 60
  },
  "shap_mean_abs": {
-  "tree_cover": 0.2118,
-  "paving_albedo": 0.1119,
-  "paving_m2": 0.055,
-  "tree_layout": 0.0441,
-  "canopy_m2": 0.0394,
-  "shade_cover": 0.0273,
-  "water_cover": 0.0123,
-  "grass_cover": 0.0101,
-  "parking_edge": 0.0101,
+  "tree_cover": 0.2049,
+  "paving_albedo": 0.1326,
+  "paving_m2": 0.0482,
+  "tree_layout": 0.0409,
+  "canopy_m2": 0.0339,
+  "shade_cover": 0.0283,
+  "water_cover": 0.0097,
+  "parking_edge": 0.0097,
+  "grass_cover": 0.0075,
   "tree_radius": 0.007,
-  "water_m2": 0.006,
-  "n_trees": 0.0045,
-  "parking_pos": 0.0037,
-  "tree_canopy_m2": 0.002,
+  "water_m2": 0.0059,
+  "n_trees": 0.0043,
+  "parking_pos": 0.004,
+  "tree_canopy_m2": 0.0022,
   "grass_m2": 0.0009,
   "parking_shade": 0.0
  },
- "shap_bias": 33.351722717285156
+ "shap_bias": 32.905269622802734
 }

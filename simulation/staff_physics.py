@@ -46,6 +46,8 @@ MET_EXPONENT, MET_BL = 0.14, 270.0   # weather station: open terrain (airport)  
 SITE_EXPONENT, SITE_BL = 0.33, 460.0 # site: large city centre                        ASHRAE Fundamentals ch. 24
 MET_HEIGHT = 10.0                    # m, anemometer height of the EPW wind
 PERSON_WIND_HEIGHT = 1.5             # m, height at which the person feels the wind
+PERSON_WIND_SCALE = 1.0              # sensitivity runs only (0.5 = sheltered person)
+EVAP_AIR_DT = 0.0                    # K, evaporative air cooling over grass and ponds (sensitivity runs only)
 UTCI_WIND_FACTOR = 1.5               # UTCI '10 m' wind = 1.5 x wind at the person (UTCI definition)
 UTCI_WIND_MIN = 0.5                  # m/s, lower validity limit of the UTCI polynomial
 
@@ -56,7 +58,7 @@ def site_wind_factor():
 
 
 def person_wind(v10):
-    return v10 * site_wind_factor()
+    return v10 * site_wind_factor() * PERSON_WIND_SCALE
 
 
 def utci_wind(v10):
@@ -68,11 +70,14 @@ def utci_wind(v10):
 ALB_ASPHALT = 0.12                   # aged asphalt (0.10-0.18, LBNL): parking bays and aisles, existing site
 ALB_GRASS = 0.25                     # irrigated lawn (Oke 1987: 0.16-0.26; Ladybug ground default 0.25)
 ALB_WATER = 0.07                     # open water, high sun (Oke 1987: 0.03-0.10)
-GROUND_H = 30.0                      # W/m2K, effective loss coefficient of sunlit ground (convection + conduction)
-GROUND_SHADE_DT = 3.0                # K, shaded hard ground above air temperature (stored heat)
-GRASS_FACTOR = 0.35                  # grass surface warms 35 % as much as dry ground (evapotranspiration)
-WATER_DT = -1.0                      # K, water surface relative to air
-WALL_DT = 4.0                        # K, mean facade temperature above air (sunlit + shaded facades)
+GROUND_H = 42.0                      # W/m2K, loss coefficient of sunlit hard ground (fit to Athens field data, Eq. 1a)
+GROUND_SHADE_DT = -0.5               # K, shaded hard ground relative to air (Eq. 1a)
+GRASS_FACTOR = 0.15                  # grass surface warms 15 % as much as dry ground (Eq. 1b)
+WATER_DT = -2.2                      # K, water surface relative to air (Eq. 1c)
+FACADE_ALB = 0.27                    # concrete facade albedo (Eq. 1d)
+FACADE_GROUND_REFL = 0.2             # ground reflectance seen by facades
+FACADE_FIXED_DT = -999.0             # if > -900, facade temperature = air + this value (sensitivity runs only)
+WALL_DT = 4.0                        # K, fallback facade excess when no irradiance is given
 
 HARD_KINDS = ("paving", "apron", "parking")
 
@@ -94,21 +99,35 @@ def thermal_kind(kind):
 
 
 def ground_temp(kind, ta, ghi, albedo, sun):
-    """Ground surface temperature (C). kind: grass / water / anything else = hard ground.
-    ta air temperature (C), ghi global horizontal irradiance (W/m2), sun = fraction of direct sun (0-1)."""
+    """Ground surface temperature (C), Eqs. 1a-1c. kind: grass / water / anything else = hard ground."""
     if kind == "water":
         return ta + WATER_DT
     if kind == "grass":
-        return ta + sun * (1.0 - ALB_GRASS) * ghi / GROUND_H * GRASS_FACTOR
-    dry_rise = (1.0 - albedo) * ghi / GROUND_H
-    return ta + GROUND_SHADE_DT + sun * (dry_rise - GROUND_SHADE_DT)
+        return ta + sun * GRASS_FACTOR * (1.0 - ALB_GRASS) * ghi / GROUND_H
+    sunlit = (1.0 - albedo) * ghi / GROUND_H
+    return ta + GROUND_SHADE_DT + sun * (sunlit - GROUND_SHADE_DT)
 
 
-def surrounding_temp(kind, ta, ghi, albedo, sun, svf):
-    """Temperature of the surfaces around the person (C): ground fills the lower half of the view,
-    facades fill the part of the upper half that is not sky."""
+FACADE_NORMALS = ((0.0, 1.0), (1.0, 0.0), (0.0, -1.0), (-1.0, 0.0))   # N, E, S, W (y = north)
+
+
+def facade_temp(ta, dni, dhi, ghi, vec):
+    """Mean facade temperature (C), Eq. 1d: quarter of the four orientations, each with direct + isotropic diffuse
+    + ground-reflected irradiance on a vertical surface; shading by neighbouring buildings is not modelled."""
+    if FACADE_FIXED_DT > -900.0:
+        return ta + FACADE_FIXED_DT
+    tot = 0.0
+    for nx, ny in FACADE_NORMALS:
+        cos_i = max(0.0, vec[0] * nx + vec[1] * ny)
+        tot += dni * cos_i + 0.5 * dhi + 0.5 * FACADE_GROUND_REFL * ghi
+    return ta + 0.25 * (1.0 - FACADE_ALB) * tot / GROUND_H
+
+
+def surrounding_temp(kind, ta, ghi, albedo, sun, svf, tw=None):
+    """Temperature of the surfaces around the person (C): ground 0.5, facades 0.5 x (1 - sky view)."""
     tg = ground_temp(kind, ta, ghi, albedo, sun)
-    tw = ta + WALL_DT
+    if tw is None:
+        tw = ta + WALL_DT
     wg, ww = 0.5, 0.5 * (1.0 - svf)
     return (wg * tg + ww * tw) / (wg + ww)
 

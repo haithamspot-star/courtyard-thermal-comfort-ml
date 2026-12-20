@@ -156,6 +156,8 @@ def simulate(row, G):
     else:
         p = dict((n, int(float(row[n])) if k == "cat" else float(row[n])) for n, lo, hi, k in sg.VARIABLES)
         g = sg.generate(p, G["site"])
+        if str(row.get("no_park_shade", "0")) in ("1", "1.0", "True"):
+            g["canopies"] = [c for c in g["canopies"] if c[2] != "parking"]
         kinds = [g["cells"][i][2] for i in sel]
         trees, canopies, pav_alb = g["trees"], g["canopies"], p["paving_albedo"]
     blocked = vis_b.copy()
@@ -184,15 +186,17 @@ def simulate(row, G):
     for h, C in enumerate(CL):
         ghi = C["dni"] * math.sin(math.radians(C["alt"])) + C["dhi"]
         vw = ph.utci_wind(C["ws10"])
+        tw = ph.facade_temp(C["ta"], C["dni"], C["dhi"], ghi, C["vec"])
         ta, rh, ir, dhi, dni, alt = C["ta"], C["rh"], C["ir"], C["dhi"], C["dni"], C["alt"]
         for i in range(n):
             s, v = float(sun[i, h]), float(svf[i])
-            t_srf = ph.surrounding_temp(tk[i], ta, ghi, alb[i], s, v)
+            ta_i = ta - ph.EVAP_AIR_DT if tk[i] in ("grass", "water") else ta
+            t_srf = ph.surrounding_temp(tk[i], ta_i, ghi, alb[i], s, v, tw)
             r = outdoor_sky_heat_exch(t_srf, ir, dhi, dni, alt, sky_exposure=v, fract_exposed=s,
                                       floor_reflectance=alb[i], posture=ph.POSTURE, sharp=ph.SHARP,
                                       body_absorptivity=ph.BODY_ABSORPTIVITY, body_emissivity=ph.BODY_EMISSIVITY)
             M[h, i] = r["mrt"]
-            U[h, i] = universal_thermal_climate_index(ta, M[h, i], vw, rh)
+            U[h, i] = universal_thermal_climate_index(ta_i, M[h, i], vw, rh)
 
     pk = ph.HOURS.index(ph.PEAK_HOUR)
     u_pt = U.mean(0)
