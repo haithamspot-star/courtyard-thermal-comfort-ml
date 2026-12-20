@@ -1,0 +1,2 @@
+id,utci_mean,utci_14,utci_p90,utci_max_hour,utci_ped_mean,utci_park_mean,pct_ph_ge32,pct_ph_ge38,pct_pts_ge38_14,pct_pts_ge32_14,mrt_mean,sun_frac,svf,n_points,sec
+B_default,32.9467,34.013,35.6457,34.6484,33.0799,32.7273,45.437,6.506,12.726,54.3,41.4678,0.3528,0.3026,3151,1.0
