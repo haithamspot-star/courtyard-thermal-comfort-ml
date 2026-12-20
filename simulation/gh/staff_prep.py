@@ -27,8 +27,12 @@ else:
 
     # built from numbers: the location object comes from the Ladybug components (separate module copy)
     sp = Sunpath(location.latitude, location.longitude, location.time_zone)
-    alts = [sp.calculate_sun(d.month, d.day, d.hour).altitude for d in ta_f.datetimes]
+    suns = [sp.calculate_sun(d.month, d.day, d.hour) for d in ta_f.datetimes]
+    alts = [s.altitude for s in suns]
+    vecs = [(s.sun_vector_reversed.x, s.sun_vector_reversed.y, s.sun_vector_reversed.z) for s in suns]
     ghi = [n * math.sin(math.radians(a)) + d for n, d, a in zip(dnr_f.values, dhr_f.values, alts)]
+    # facade temperature per hour, Eq. 1d (same call as the batch simulator)
+    tws = [ph.facade_temp(t, n, d, g, v) for t, n, d, g, v in zip(ta_f.values, dnr_f.values, dhr_f.values, ghi, vecs)]
 
     w = f(ws).duplicate()
     # airport wind (10 m) -> wind at the person (ASHRAE Fundamentals ch. 24 profile) -> UTCI '10 m' wind (x 1.5)
@@ -38,7 +42,7 @@ else:
     srf_t = []
     for k, fr, s, a in zip(kinds, fract_f, svf, alb):
         c = ta_f.duplicate()
-        c.values = [ph.surrounding_temp(k, t, g, a, sun, s)
-                    for t, g, sun in zip(ta_f.values, ghi, fr.values)]
+        c.values = [ph.surrounding_temp(k, t, g, a, sun, s, tw)
+                    for t, g, sun, tw in zip(ta_f.values, ghi, fr.values, tws)]
         srf_t.append(c)
     print("%d hours x %d points" % (len(ta_f), len(srf_t)))
