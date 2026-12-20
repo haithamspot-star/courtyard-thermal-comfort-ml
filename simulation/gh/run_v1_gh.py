@@ -7,13 +7,18 @@ Run in Rhino 8 (IronPython 2), e.g. headless:
 Set the environment variable STAFF_ROOT to the project folder (otherwise the folder above this file's folder).
 Output: simulation/validation/gh_B_final.json  {x, y, day, h14, svf, sun}
 """
+import os, traceback
+ROOT = os.environ.get("STAFF_ROOT") or r"C:\Users\Hello\staff_v1"
+LOG = os.path.join(ROOT, "simulation", "validation", "gh_B_final.log")
+open(LOG, "a").write("boot\n")
+SRC = r'''
 import os, json, time
 import System
 import Rhino
 import Grasshopper as GH
 from Grasshopper.Kernel.Special import GH_NumberSlider, GH_ValueList, GH_BooleanToggle
 
-ROOT = os.environ.get("STAFF_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 GHF = os.path.join(ROOT, "simulation", "Staff_Courtyard_Designer.gh")
 GHDIR = os.path.join(ROOT, "simulation", "gh")
 OUT = os.path.join(ROOT, "simulation", "validation", "gh_B_final.json")
@@ -87,3 +92,11 @@ res = {"x": [p.X for p in pts], "y": [p.Y for p in pts],
        "sun": [sum(c.values) / len(c) for c in fract]}
 json.dump(res, open(OUT, "w"))
 log("wrote %d points, daytime mean %.4f" % (len(utci), sum(res["day"]) / len(utci)))
+
+'''
+try:
+    import Rhino
+    Rhino.RhinoApp.GetPlugInObject("Grasshopper").LoadEditor()
+    exec(SRC, {"ROOT": ROOT, "__name__": "v1"})
+except Exception:
+    open(LOG, "a").write(traceback.format_exc())
