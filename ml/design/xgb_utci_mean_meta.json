@@ -1,0 +1,1 @@
+{"best_iteration": 2994, "features": ["parking_pos", "tree_cover", "tree_radius", "grass_cover", "water_cover", "paving_albedo", "shade_cover", "parking_edge=south", "parking_edge=east", "parking_edge=south+east", "parking_shade=trees", "parking_shade=canopy", "tree_layout=even", "tree_layout=west_faces", "tree_layout=open_centres"]}

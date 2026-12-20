@@ -1,0 +1,6 @@
+id,parking_edge,parking_pos,parking_shade,tree_cover,tree_radius,tree_layout,grass_cover,water_cover,paving_albedo,shade_cover
+ref,2.0,0.5,0.0,0.25,3.5,0.0,0.3,0.05,0.4,0.15
+best_sampled,1.0,0.166,1.0,0.485,4.573,0.0,0.397,0.096,0.146,0.257
+worst_sampled,2.0,0.11,0.0,0.047,2.513,2.0,0.072,0.051,0.674,0.065
+median_sampled,0.0,0.626,0.0,0.367,2.762,0.0,0.177,0.06,0.552,0.141
+optimised,1.0,0.105,1.0,0.5,2.071,2.0,0.522,0.08,0.1,0.29

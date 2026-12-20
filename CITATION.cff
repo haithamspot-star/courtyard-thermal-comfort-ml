@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Code and data: ML-enhanced generative design of courtyard landscape for outdoor thermal comfort, Smouha, Alexandria"
+authors:
+  - family-names: Haitham
+    given-names: Mohamed
+    orcid: "https://orcid.org/0009-0003-1160-0888"
+  - family-names: Eldeeb
+    given-names: Sally
+license: MIT

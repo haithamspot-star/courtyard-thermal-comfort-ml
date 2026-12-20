@@ -1,0 +1,113 @@
+{
+ "target": "utci_mean",
+ "featset": "design",
+ "features": [
+  "parking_pos",
+  "tree_cover",
+  "tree_radius",
+  "grass_cover",
+  "water_cover",
+  "paving_albedo",
+  "shade_cover",
+  "parking_edge=south",
+  "parking_edge=east",
+  "parking_edge=south+east",
+  "parking_shade=trees",
+  "parking_shade=canopy",
+  "tree_layout=even",
+  "tree_layout=west_faces",
+  "tree_layout=open_centres"
+ ],
+ "params": {
+  "max_depth": 3,
+  "eta": 0.03,
+  "subsample": 0.8,
+  "colsample_bytree": 0.8,
+  "min_child_weight": 5
+ },
+ "n_trees": 2995,
+ "train": {
+  "R2": 0.9997,
+  "RMSE": 0.005,
+  "MAE": 0.0039,
+  "n": 840
+ },
+ "validation": {
+  "R2": 0.9857,
+  "RMSE": 0.0388,
+  "MAE": 0.03,
+  "n": 180
+ },
+ "test": {
+  "R2": 0.9862,
+  "RMSE": 0.034,
+  "MAE": 0.0274,
+  "n": 180
+ },
+ "y_range": [
+  32.6197,
+  34.2818
+ ],
+ "y_sd": 0.30633612459372817,
+ "test_parking_edge=south": {
+  "R2": 0.9843,
+  "RMSE": 0.0352,
+  "MAE": 0.0279,
+  "n": 60
+ },
+ "test_parking_edge=east": {
+  "R2": 0.9891,
+  "RMSE": 0.032,
+  "MAE": 0.0264,
+  "n": 49
+ },
+ "test_parking_edge=south+east": {
+  "R2": 0.9852,
+  "RMSE": 0.0343,
+  "MAE": 0.0276,
+  "n": 71
+ },
+ "test_parking_shade=trees": {
+  "R2": 0.9859,
+  "RMSE": 0.0325,
+  "MAE": 0.0256,
+  "n": 90
+ },
+ "test_parking_shade=canopy": {
+  "R2": 0.9854,
+  "RMSE": 0.0354,
+  "MAE": 0.0291,
+  "n": 90
+ },
+ "test_tree_layout=even": {
+  "R2": 0.9838,
+  "RMSE": 0.037,
+  "MAE": 0.0323,
+  "n": 60
+ },
+ "test_tree_layout=west_faces": {
+  "R2": 0.9812,
+  "RMSE": 0.0374,
+  "MAE": 0.0289,
+  "n": 60
+ },
+ "test_tree_layout=open_centres": {
+  "R2": 0.9923,
+  "RMSE": 0.0264,
+  "MAE": 0.0209,
+  "n": 60
+ },
+ "shap_mean_abs": {
+  "tree_cover": 0.2119,
+  "paving_albedo": 0.1127,
+  "grass_cover": 0.0588,
+  "tree_layout": 0.0453,
+  "shade_cover": 0.0408,
+  "parking_shade": 0.0399,
+  "water_cover": 0.027,
+  "parking_edge": 0.0115,
+  "tree_radius": 0.0098,
+  "parking_pos": 0.0044
+ },
+ "shap_bias": 33.351802825927734
+}

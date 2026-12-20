@@ -1,0 +1,201 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-08T06:07:20Z",
+    "timestamp_areas_base": "2026-11-08T03:07:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 97409679,
+  "bounds": {
+    "minlat": 31.2084015,
+    "minlon": 29.9121574,
+    "maxlat": 31.2085533,
+    "maxlon": 29.9123503
+  },
+  "geometry": [
+    { "lat": 31.2084015, "lon": 29.9121939 },
+    { "lat": 31.2085171, "lon": 29.9121574 },
+    { "lat": 31.2085533, "lon": 29.9123138 },
+    { "lat": 31.2084376, "lon": 29.9123503 },
+    { "lat": 31.2084015, "lon": 29.9121939 }
+  ],
+  "tags": {
+    "alt_name": "Teaching Arabic as a Foreign Language Center",
+    "building": "yes",
+    "int_name": "TAFL Center",
+    "name": "مركز تعليم اللغة العربية للاجانب",
+    "name:ar": "مركز تعليم اللغة العربية للاجانب",
+    "name:en": "Arabic Language Teaching Centre for Foreigners",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 742815118,
+  "bounds": {
+    "minlat": 31.2063575,
+    "minlon": 29.9431112,
+    "maxlat": 31.2077202,
+    "maxlon": 29.9449888
+  },
+  "geometry": [
+    { "lat": 31.2066833, "lon": 29.9431112 },
+    { "lat": 31.2072500, "lon": 29.9435935 },
+    { "lat": 31.2077202, "lon": 29.9439937 },
+    { "lat": 31.2074610, "lon": 29.9444738 },
+    { "lat": 31.2074151, "lon": 29.9445274 },
+    { "lat": 31.2073325, "lon": 29.9445650 },
+    { "lat": 31.2064653, "lon": 29.9449888 },
+    { "lat": 31.2064080, "lon": 29.9447232 },
+    { "lat": 31.2063575, "lon": 29.9441358 },
+    { "lat": 31.2063713, "lon": 29.9437898 },
+    { "lat": 31.2064263, "lon": 29.9435484 },
+    { "lat": 31.2066833, "lon": 29.9431112 }
+  ],
+  "tags": {
+    "landuse": "residential",
+    "name": "مساكن هيئه اعضاء التدريس",
+    "name:ar": "مساكن هيئه اعضاء التدريس",
+    "name:en": "Teaching Staff Housing",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "way",
+  "id": 97409679,
+  "bounds": {
+    "minlat": 31.2084015,
+    "minlon": 29.9121574,
+    "maxlat": 31.2085533,
+    "maxlon": 29.9123503
+  },
+  "geometry": [
+    { "lat": 31.2084015, "lon": 29.9121939 },
+    { "lat": 31.2085171, "lon": 29.9121574 },
+    { "lat": 31.2085533, "lon": 29.9123138 },
+    { "lat": 31.2084376, "lon": 29.9123503 },
+    { "lat": 31.2084015, "lon": 29.9121939 }
+  ],
+  "tags": {
+    "alt_name": "Teaching Arabic as a Foreign Language Center",
+    "building": "yes",
+    "int_name": "TAFL Center",
+    "name": "مركز تعليم اللغة العربية للاجانب",
+    "name:ar": "مركز تعليم اللغة العربية للاجانب",
+    "name:en": "Arabic Language Teaching Centre for Foreigners",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 1136005767,
+  "bounds": {
+    "minlat": 31.2072286,
+    "minlon": 29.9436589,
+    "maxlat": 31.2075581,
+    "maxlon": 29.9440195
+  },
+  "geometry": [
+    { "lat": 31.2075581, "lon": 29.9437963 },
+    { "lat": 31.2074516, "lon": 29.9440195 },
+    { "lat": 31.2073580, "lon": 29.9440090 },
+    { "lat": 31.2073068, "lon": 29.9440033 },
+    { "lat": 31.2072286, "lon": 29.9439637 },
+    { "lat": 31.2074073, "lon": 29.9436589 },
+    { "lat": 31.2075581, "lon": 29.9437963 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1136005768,
+  "bounds": {
+    "minlat": 31.2069436,
+    "minlon": 29.9434704,
+    "maxlat": 31.2072500,
+    "maxlon": 29.9438145
+  },
+  "geometry": [
+    { "lat": 31.2072500, "lon": 29.9435935 },
+    { "lat": 31.2070752, "lon": 29.9434704 },
+    { "lat": 31.2069436, "lon": 29.9436844 },
+    { "lat": 31.2070958, "lon": 29.9438145 },
+    { "lat": 31.2072500, "lon": 29.9435935 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1136005769,
+  "bounds": {
+    "minlat": 31.2071708,
+    "minlon": 29.9440090,
+    "maxlat": 31.2074934,
+    "maxlon": 29.9444423
+  },
+  "geometry": [
+    { "lat": 31.2074934, "lon": 29.9441229 },
+    { "lat": 31.2073472, "lon": 29.9444423 },
+    { "lat": 31.2071708, "lon": 29.9443133 },
+    { "lat": 31.2073580, "lon": 29.9440090 },
+    { "lat": 31.2074934, "lon": 29.9441229 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1136005770,
+  "bounds": {
+    "minlat": 31.2068720,
+    "minlon": 29.9437873,
+    "maxlat": 31.2071492,
+    "maxlon": 29.9441262
+  },
+  "geometry": [
+    { "lat": 31.2071492, "lon": 29.9439249 },
+    { "lat": 31.2069720, "lon": 29.9437873 },
+    { "lat": 31.2068720, "lon": 29.9440289 },
+    { "lat": 31.2070353, "lon": 29.9441262 },
+    { "lat": 31.2071262, "lon": 29.9440287 },
+    { "lat": 31.2071492, "lon": 29.9439249 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1443057933,
+  "bounds": {
+    "minlat": 31.2064251,
+    "minlon": 29.9442236,
+    "maxlat": 31.2067520,
+    "maxlon": 29.9446398
+  },
+  "geometry": [
+    { "lat": 31.2067520, "lon": 29.9443539 },
+    { "lat": 31.2065983, "lon": 29.9442236 },
+    { "lat": 31.2064251, "lon": 29.9445110 },
+    { "lat": 31.2065946, "lon": 29.9446398 },
+    { "lat": 31.2067520, "lon": 29.9443539 }
+  ],
+  "tags": {
+    "building": "yes",
+    "building:levels": "5",
+    "height": "15"
+  }
+}
+
+  ]
+}

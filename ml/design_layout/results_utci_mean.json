@@ -1,0 +1,125 @@
+{
+ "target": "utci_mean",
+ "featset": "design+layout",
+ "features": [
+  "parking_pos",
+  "tree_cover",
+  "tree_radius",
+  "grass_cover",
+  "water_cover",
+  "paving_albedo",
+  "shade_cover",
+  "n_trees",
+  "tree_canopy_m2",
+  "canopy_m2",
+  "grass_m2",
+  "water_m2",
+  "paving_m2",
+  "parking_edge=south",
+  "parking_edge=east",
+  "parking_edge=south+east",
+  "parking_shade=trees",
+  "parking_shade=canopy",
+  "tree_layout=even",
+  "tree_layout=west_faces",
+  "tree_layout=open_centres"
+ ],
+ "params": {
+  "max_depth": 3,
+  "eta": 0.03,
+  "subsample": 0.8,
+  "colsample_bytree": 1.0,
+  "min_child_weight": 1
+ },
+ "n_trees": 2777,
+ "train": {
+  "R2": 0.9998,
+  "RMSE": 0.0038,
+  "MAE": 0.003,
+  "n": 840
+ },
+ "validation": {
+  "R2": 0.9859,
+  "RMSE": 0.0386,
+  "MAE": 0.0299,
+  "n": 180
+ },
+ "test": {
+  "R2": 0.9863,
+  "RMSE": 0.0338,
+  "MAE": 0.0268,
+  "n": 180
+ },
+ "y_range": [
+  32.6197,
+  34.2818
+ ],
+ "y_sd": 0.30633612459372817,
+ "test_parking_edge=south": {
+  "R2": 0.9839,
+  "RMSE": 0.0356,
+  "MAE": 0.0289,
+  "n": 60
+ },
+ "test_parking_edge=east": {
+  "R2": 0.99,
+  "RMSE": 0.0305,
+  "MAE": 0.0243,
+  "n": 49
+ },
+ "test_parking_edge=south+east": {
+  "R2": 0.9852,
+  "RMSE": 0.0343,
+  "MAE": 0.0268,
+  "n": 71
+ },
+ "test_parking_shade=trees": {
+  "R2": 0.9876,
+  "RMSE": 0.0305,
+  "MAE": 0.0239,
+  "n": 90
+ },
+ "test_parking_shade=canopy": {
+  "R2": 0.9843,
+  "RMSE": 0.0368,
+  "MAE": 0.0297,
+  "n": 90
+ },
+ "test_tree_layout=even": {
+  "R2": 0.985,
+  "RMSE": 0.0356,
+  "MAE": 0.0293,
+  "n": 60
+ },
+ "test_tree_layout=west_faces": {
+  "R2": 0.9834,
+  "RMSE": 0.0352,
+  "MAE": 0.027,
+  "n": 60
+ },
+ "test_tree_layout=open_centres": {
+  "R2": 0.9898,
+  "RMSE": 0.0303,
+  "MAE": 0.0241,
+  "n": 60
+ },
+ "shap_mean_abs": {
+  "tree_cover": 0.2118,
+  "paving_albedo": 0.1119,
+  "paving_m2": 0.055,
+  "tree_layout": 0.0441,
+  "canopy_m2": 0.0394,
+  "shade_cover": 0.0273,
+  "water_cover": 0.0123,
+  "grass_cover": 0.0101,
+  "parking_edge": 0.0101,
+  "tree_radius": 0.007,
+  "water_m2": 0.006,
+  "n_trees": 0.0045,
+  "parking_pos": 0.0037,
+  "tree_canopy_m2": 0.002,
+  "grass_m2": 0.0009,
+  "parking_shade": 0.0
+ },
+ "shap_bias": 33.351722717285156
+}
